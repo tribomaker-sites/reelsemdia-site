@@ -3,68 +3,428 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reels em Dia: vídeos curtos para o seu negócio</title>
-<meta name="description" content="8 vídeos verticais por mês feitos com o material do seu negócio. R$ 497 por mês, sem fidelidade.">
+<title>Reels em Dia | vídeos curtos para o seu negócio</title>
+<meta name="description" content="8 vídeos verticais por mês feitos com o material do seu negócio, com legenda e trilha com licença. Entrega em até 2 dias úteis. R$ 497 por mês, sem fidelidade.">
+<meta property="og:title" content="Reels em Dia">
+<meta property="og:description" content="8 vídeos curtos por mês para o seu negócio, sem você editar nada. R$ 497/mês, sem fidelidade.">
+<meta property="og:image" content="assets/plantas_capa.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#16140f; --muted:#5e5a50; --paper:#faf8f3; --card:#ffffff; --line:#e8e3d8; --accent:#e4572e; --accent-ink:#ffffff; }
+  :root {
+    --bg:#0c0c0e; --bg-2:#151518; --bg-3:#1d1d21; --line:#2a2a30; --text:#f4f4f0; --muted:#9a9aa3;
+    --lime:#d4ff3a; --lime-ink:#0c0c0e; --pink:#ff5ca8;
+    --display:"Bricolage Grotesque", system-ui, sans-serif; --sans:"DM Sans", system-ui, -apple-system, sans-serif;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family:Inter, system-ui, sans-serif; line-height:1.55; }
-  .wrap { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
-  .brand { font-weight:800; letter-spacing:-0.02em; font-size:18px; }
-  h1 { font-size:clamp(30px, 6vw, 46px); line-height:1.1; letter-spacing:-0.03em; margin:40px 0 16px; }
-  .lead { font-size:19px; color:var(--muted); margin:0 0 28px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px; margin:28px 0; }
-  .price { font-size:40px; font-weight:800; letter-spacing:-0.02em; }
-  .price small { font-size:16px; font-weight:400; color:var(--muted); }
-  ul { padding-left:20px; margin:16px 0; }
-  li { margin:6px 0; }
-  .btn { display:inline-block; background:var(--accent); color:var(--accent-ink); text-decoration:none; font-weight:600; padding:14px 26px; border-radius:10px; margin-top:8px; }
-  .btn:hover { filter:brightness(1.08); }
-  h2 { font-size:22px; letter-spacing:-0.01em; margin:40px 0 10px; }
-  ol { padding-left:20px; }
-  .note { font-size:14px; color:var(--muted); }
-  footer { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; font-size:13px; color:var(--muted); }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  img, video { display:block; max-width:100%; }
+  a { color:inherit; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+  .tag { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--lime); }
+  .tag::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 4px rgba(212,255,58,.18); }
+  h1, h2, h3 { font-family:var(--display); letter-spacing:-.03em; }
+  .hl { color:var(--lime); }
+  .hl-pink { color:var(--pink); }
+
+  .btn { display:inline-flex; align-items:center; gap:10px; background:var(--lime); color:var(--lime-ink); text-decoration:none; font-weight:700; padding:16px 26px; border-radius:14px; transition:transform .2s, box-shadow .2s; box-shadow:0 10px 30px -10px rgba(212,255,58,.55); }
+  .btn:hover { transform:translateY(-2px) rotate(-.5deg); box-shadow:0 14px 34px -10px rgba(212,255,58,.75); }
+  .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--line); box-shadow:none; }
+  .btn.small { padding:10px 16px; font-size:15px; border-radius:11px; }
+
+  .nav { position:sticky; top:0; z-index:30; background:rgba(12,12,14,.78); backdrop-filter:blur(12px); border-bottom:1px solid transparent; transition:border-color .3s; }
+  .nav.scrolled { border-bottom-color:var(--line); }
+  .nav .wrap { display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .logo { display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:800; font-size:21px; letter-spacing:-.03em; text-decoration:none; }
+  .logo-mark { width:28px; height:28px; border-radius:8px; background:var(--lime); display:grid; place-items:center; }
+  .logo-mark::after { content:""; border-left:9px solid var(--lime-ink); border-top:6px solid transparent; border-bottom:6px solid transparent; margin-left:3px; }
+
+  /* hero */
+  html, body { overflow-x:clip; }
+  .hero { position:relative; padding:56px 0 30px; overflow:hidden; }
+  .glow { position:absolute; width:720px; height:720px; border-radius:50%; filter:blur(120px); opacity:.22; pointer-events:none; }
+  .glow.a { background:var(--lime); right:-200px; top:-160px; }
+  .glow.b { background:var(--pink); left:-300px; top:260px; opacity:.12; }
+  .hero .wrap { position:relative; display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; }
+  .hero h1 { font-size:clamp(46px, 7vw, 92px); line-height:.92; font-weight:800; margin:20px 0 24px; }
+  .hero h1 .line { display:block; }
+  .scribble { position:relative; white-space:nowrap; }
+  .scribble svg { position:absolute; left:-2%; bottom:-.12em; width:104%; height:.35em; }
+  .lead { font-size:20px; color:#c9c9cf; max-width:31em; margin:0 0 32px; }
+  .cta { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+  .mini { display:flex; gap:22px; flex-wrap:wrap; margin-top:30px; color:var(--muted); font-size:15px; }
+  .mini b { color:var(--text); }
+
+  .phones { position:relative; height:620px; }
+  .phone { position:absolute; width:270px; aspect-ratio:9/19.5; background:#000; border-radius:42px; padding:10px; box-shadow:0 0 0 2px #2d2d33, 0 40px 80px -30px rgba(0,0,0,.9); }
+  .phone .screen { position:relative; width:100%; height:100%; border-radius:33px; overflow:hidden; background:#111; }
+  .phone video { width:100%; height:100%; object-fit:cover; }
+  .phone .notch { position:absolute; top:10px; left:50%; transform:translateX(-50%); width:90px; height:24px; background:#000; border-radius:20px; z-index:2; }
+  .phone.p1 { left:0; top:50px; transform:rotate(-7deg); z-index:1; }
+  .phone.p2 { right:0; top:0; transform:rotate(5deg); z-index:2; }
+  .sound { position:absolute; bottom:16px; right:16px; z-index:3; border:0; cursor:pointer; background:rgba(0,0,0,.6); color:#fff; border-radius:999px; padding:8px 12px; font:600 12px var(--sans); backdrop-filter:blur(6px); }
+  .sound:hover { background:rgba(0,0,0,.8); }
+  .float { position:absolute; z-index:4; background:var(--bg-3); border:1px solid var(--line); border-radius:14px; padding:10px 14px; font-size:13px; font-weight:700; box-shadow:0 20px 40px -20px #000; animation:bob 5s ease-in-out infinite; }
+  .float.f1 { left:-10px; bottom:70px; }
+  .float.f2 { right:-14px; top:120px; animation-delay:-2.5s; }
+  .float .k { color:var(--lime); }
+  @keyframes bob { 50% { transform:translateY(-10px); } }
+  .demo { text-align:center; color:var(--muted); font-size:12.5px; margin-top:10px; }
+
+  /* marquee */
+  .marquee { overflow:hidden; background:var(--lime); color:var(--lime-ink); padding:16px 0; margin:50px 0 0; transform:rotate(-1.4deg); width:104%; margin-left:-2%; }
+  .track { display:flex; width:max-content; animation:slide 30s linear infinite; font-family:var(--display); font-weight:800; font-size:28px; letter-spacing:-.02em; white-space:nowrap; text-transform:uppercase; }
+  .track span { display:flex; align-items:center; gap:28px; padding-right:28px; }
+  .track span::after { content:"●"; font-size:12px; }
+  @keyframes slide { to { transform:translateX(-50%); } }
+
+  section { padding:110px 0; position:relative; }
+  .head { max-width:780px; margin-bottom:54px; }
+  .head h2 { font-size:clamp(38px, 5.4vw, 70px); line-height:.95; font-weight:800; margin:16px 0 18px; }
+  .head p { color:var(--muted); font-size:19px; margin:0; }
+
+  /* dor */
+  .pain { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  .card { background:var(--bg-2); border:1px solid var(--line); border-radius:22px; padding:30px; transition:transform .3s, border-color .3s; }
+  .card:hover { transform:translateY(-4px); border-color:#3d3d45; }
+  .card .emo { font-family:var(--display); font-weight:800; font-size:52px; line-height:1; color:var(--pink); }
+  .card h3 { font-size:23px; margin:16px 0 8px; }
+  .card p { color:var(--muted); margin:0; }
+
+  /* entrega */
+  .bento { display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:minmax(170px, auto); gap:16px; }
+  .b { background:var(--bg-2); border:1px solid var(--line); border-radius:24px; padding:28px; display:flex; flex-direction:column; justify-content:space-between; }
+  .b .big { font-family:var(--display); font-weight:800; font-size:76px; line-height:.85; letter-spacing:-.04em; }
+  .b h3 { font-size:21px; margin:0 0 4px; }
+  .b p { color:var(--muted); margin:0; font-size:15.5px; }
+  .b.hero-b { grid-column:span 2; grid-row:span 2; background:var(--lime); color:var(--lime-ink); }
+  .b.hero-b p { color:#3a4210; }
+  .b.hero-b .big { font-size:180px; }
+  .b.wide { grid-column:span 2; }
+  .b.pink .big { color:var(--pink); }
+
+  /* amostras */
+  .reels { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; align-items:start; }
+  .reel { position:relative; border-radius:26px; overflow:hidden; background:#000; aspect-ratio:9/16; border:1px solid var(--line); }
+  .reel video, .reel img { width:100%; height:100%; object-fit:cover; }
+  .reel .lbl { position:absolute; top:14px; left:14px; z-index:2; background:rgba(0,0,0,.65); backdrop-filter:blur(6px); padding:6px 11px; border-radius:999px; font-size:12px; font-weight:700; }
+  .reel-cap { margin-top:14px; }
+  .reel-cap h3 { margin:0 0 2px; font-size:20px; }
+  .reel-cap p { margin:0; color:var(--muted); font-size:15px; }
+  .fine { color:var(--muted); font-size:14px; margin-top:26px; }
+
+  /* passos */
+  .steps { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+  .step { background:var(--bg-2); border:1px solid var(--line); border-radius:22px; padding:28px; position:relative; overflow:hidden; }
+  .step .num { font-family:var(--display); font-weight:800; font-size:110px; line-height:.8; color:var(--bg-3); position:absolute; right:12px; top:12px; }
+  .step h3 { position:relative; font-size:22px; margin:80px 0 8px; }
+  .step p { position:relative; color:var(--muted); margin:0; font-size:15.5px; }
+
+  /* musica */
+  .music { display:grid; grid-template-columns:auto 1fr; gap:36px; align-items:center; background:linear-gradient(135deg, #1b1220, #121216 60%); border:1px solid var(--line); border-radius:28px; padding:44px; }
+  .eq { display:flex; gap:6px; align-items:flex-end; height:80px; }
+  .eq i { width:12px; background:var(--pink); border-radius:4px; animation:eq 1.1s ease-in-out infinite; }
+  .eq i:nth-child(2) { animation-delay:-.3s; } .eq i:nth-child(3) { animation-delay:-.6s; } .eq i:nth-child(4) { animation-delay:-.15s; } .eq i:nth-child(5) { animation-delay:-.45s; }
+  @keyframes eq { 0%,100% { height:20%; } 50% { height:100%; } }
+  .music h3 { font-size:30px; margin:0 0 8px; }
+  .music p { color:#c9c9cf; margin:0; max-width:46em; }
+
+  /* promessa */
+  .promise { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .promise .card h3 { font-size:28px; margin:0 0 14px; }
+  .promise ul { list-style:none; margin:0; padding:0; }
+  .promise li { padding:12px 0; border-top:1px solid var(--line); display:flex; gap:12px; color:#d6d6db; }
+  .promise .yes li::before { content:"✓"; color:var(--lime); font-weight:700; }
+  .promise .no li::before { content:"✕"; color:var(--muted); font-weight:700; }
+
+  /* preço */
+  .price { position:relative; border-radius:32px; padding:64px; background:var(--bg-2); border:1px solid var(--line); overflow:hidden; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .price::before { content:""; position:absolute; width:500px; height:500px; border-radius:50%; background:var(--lime); filter:blur(140px); opacity:.16; right:-120px; bottom:-200px; }
+  .amount { font-family:var(--display); font-weight:800; font-size:clamp(80px, 11vw, 140px); line-height:.85; letter-spacing:-.05em; }
+  .amount small { font-size:.3em; letter-spacing:-.02em; color:var(--muted); font-weight:700; }
+  .amount .rs { font-size:.38em; vertical-align:top; position:relative; top:.25em; margin-right:6px; }
+  .price ul { list-style:none; padding:0; margin:0; position:relative; }
+  .price li { padding:13px 0; border-top:1px solid var(--line); display:flex; gap:12px; }
+  .price li::before { content:"✓"; color:var(--lime); font-weight:700; }
+  .price .pitch { position:relative; }
+  .price .pitch p { color:var(--muted); margin:18px 0 28px; }
+  .secure { color:var(--muted); font-size:13.5px; margin-top:14px; }
+
+  /* faq */
+  .faq { max-width:860px; }
+  details { border-top:1px solid var(--line); }
+  details:last-child { border-bottom:1px solid var(--line); }
+  summary { list-style:none; cursor:pointer; padding:24px 0; font-family:var(--display); font-weight:700; font-size:22px; letter-spacing:-.02em; display:flex; justify-content:space-between; gap:20px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; color:var(--lime); font-size:30px; line-height:.8; transition:transform .3s; }
+  details[open] summary::after { transform:rotate(45deg); }
+  details p { margin:0 0 24px; color:var(--muted); max-width:44em; }
+
+  .final { text-align:center; padding:130px 0; }
+  .final h2 { font-size:clamp(48px, 8vw, 110px); line-height:.9; font-weight:800; margin:0 0 34px; }
+
+  footer { border-top:1px solid var(--line); padding:34px 0 50px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+
+  .js .rv { opacity:0; transform:translateY(26px); transition:opacity .8s, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .rv.in { opacity:1; transform:none; }
+
+  @media (max-width: 960px) {
+    .hero .wrap, .promise, .price { grid-template-columns:1fr; }
+    .phones { height:540px; max-width:480px; margin:10px auto 0; width:100%; }
+    .phone { width:230px; }
+    .pain, .reels { grid-template-columns:1fr; }
+    .reels { max-width:420px; margin:0 auto; }
+    .bento { grid-template-columns:1fr 1fr; }
+    .b.hero-b { grid-column:span 2; grid-row:auto; }
+    .b.hero-b .big { font-size:120px; }
+    .steps { grid-template-columns:1fr 1fr; }
+    .music { grid-template-columns:1fr; padding:32px; }
+    .price { padding:40px 28px; gap:32px; }
+    section { padding:80px 0; }
+  }
+  @media (max-width: 560px) {
+    body { font-size:16px; }
+    .wrap { padding:0 16px; }
+    .phones { height:440px; }
+    .phone { width:180px; border-radius:32px; padding:7px; }
+    .phone .screen { border-radius:26px; }
+    .phone .notch { width:60px; height:18px; top:7px; }
+    .float.f1 { left:0; } .float.f2 { right:0; }
+    .bento, .steps { grid-template-columns:1fr; }
+    .b.hero-b, .b.wide { grid-column:auto; }
+    .nav .hide-sm { display:none; }
+    .track { font-size:20px; }
+    .hero h1 .scribble { white-space:normal; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .js .rv { opacity:1; transform:none; }
+  }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="brand">Reels em Dia</div>
+<script>document.body.classList.add('js');</script>
 
-  <h1>O Instagram e o TikTok do seu negócio com vídeo toda semana</h1>
-  <p class="lead">Você manda as fotos, os clipes e as informações do negócio. A gente edita os vídeos curtos, e você decide o que e quando publicar.</p>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo"><span class="logo-mark"></span>Reels em Dia</a>
+    <a class="btn small" href="#preco"><span class="hide-sm">R$ 497/mês ·</span> Assinar</a>
+  </div>
+</header>
 
-  <section class="card">
-    <div class="price">R$ 497 <small>por mês, sem fidelidade</small></div>
-    <ul>
-      <li>8 vídeos verticais por mês, de 15 a 30 segundos</li>
-      <li>Feitos com as fotos, clipes e textos do seu negócio</li>
-      <li>Legenda, trilha com licença e identidade visual básica</li>
-      <li>1 revisão por vídeo</li>
-      <li>Entrega em 5 dias úteis</li>
-    </ul>
-    <a class="btn" href="https://buy.stripe.com/28EdRa9CXgUDbQv9rMebu00">Assinar o Reels em Dia</a>
-    <p class="note">Pagamento seguro pelo Stripe.</p>
+<main id="topo">
+  <section class="hero">
+    <div class="glow a"></div><div class="glow b"></div>
+    <div class="wrap">
+      <div class="rv">
+        <span class="tag">Instagram · TikTok · Shorts</span>
+        <h1>
+          <span class="line">Seu negócio</span>
+          <span class="line">com vídeo novo</span>
+          <span class="line"><span class="scribble hl">toda semana.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 60 4, 140 4, 298 12" stroke="#ff5ca8" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span></span>
+        </h1>
+        <p class="lead">Você manda as fotos, os clipes e as informações do negócio. A gente edita 8 vídeos curtos por mês, e você decide o que e quando publicar.</p>
+        <div class="cta">
+          <a class="btn" href="#preco">Quero meus vídeos →</a>
+          <a class="btn ghost" href="#amostras">Ver amostras</a>
+        </div>
+        <div class="mini"><span><b>R$ 497</b> por mês</span><span><b>sem</b> fidelidade</span><span><b>2 dias úteis</b> de prazo</span></div>
+      </div>
+      <div class="rv">
+        <div class="phones">
+          <div class="phone p1"><div class="notch"></div><div class="screen">
+            <video id="v1" src="assets/academia.mp4" poster="assets/academia_capa.jpg" autoplay muted loop playsinline></video>
+            <button class="sound" data-for="v1" type="button">🔈 som</button>
+          </div></div>
+          <div class="phone p2"><div class="notch"></div><div class="screen">
+            <video id="v2" src="assets/plantas.mp4" poster="assets/plantas_capa.jpg" autoplay muted loop playsinline></video>
+            <button class="sound" data-for="v2" type="button">🔈 som</button>
+          </div></div>
+          <div class="float f1"><span class="k">●</span> legenda em todo vídeo</div>
+          <div class="float f2"><span class="k">♪</span> trilha com licença</div>
+        </div>
+        <p class="demo">negócios fictícios, vídeos de demonstração</p>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>8 vídeos por mês</span><span>vertical 9:16</span><span>15 a 30 segundos</span><span>legenda</span><span>trilha com licença</span><span>sem fidelidade</span>
+        <span>8 vídeos por mês</span><span>vertical 9:16</span><span>15 a 30 segundos</span><span>legenda</span><span>trilha com licença</span><span>sem fidelidade</span>
+      </div>
+    </div>
   </section>
 
-  <h2>Como funciona</h2>
-  <ol>
-    <li>Faça a assinatura.</li>
-    <li>Responda o e-mail de confirmação com o material do seu negócio.</li>
-    <li>Receba os vídeos em até 5 dias úteis.</li>
-    <li>Peça 1 ajuste por vídeo, se precisar.</li>
-  </ol>
+  <section>
+    <div class="wrap">
+      <div class="head rv">
+        <span class="tag">o problema</span>
+        <h2>Perfil parado não é falta de ideia. <span class="hl-pink">É falta de tempo.</span></h2>
+        <p>Quem toca um negócio local já trabalha o dia inteiro. Gravar, editar e postar fica para depois, e o perfil fica semanas sem nada novo.</p>
+      </div>
+      <div class="pain">
+        <div class="card rv"><div class="emo">0h</div><h3>Sem tempo para editar</h3><p>Você atende, compra, resolve. Editar vídeo à noite não cabe na rotina.</p></div>
+        <div class="card rv"><div class="emo">R$</div><h3>Editor a cada vídeo pesa</h3><p>Pagar por peça, sem padrão nem prazo certo, vira gasto difícil de prever.</p></div>
+        <div class="card rv"><div class="emo">?!</div><h3>Postagem irregular</h3><p>Um vídeo hoje, nada no mês seguinte. O perfil não mostra o que o negócio é de verdade.</p></div>
+      </div>
+    </div>
+  </section>
 
-  <h2>O que prometemos, e o que não</h2>
-  <p>Entregamos os vídeos combinados. Não garantimos alcance, seguidores nem vendas.</p>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="tag">o que você recebe</span>
+        <h2>Tudo pronto para <span class="hl">postar.</span></h2>
+      </div>
+      <div class="bento">
+        <div class="b hero-b rv"><div class="big">8</div><div><h3>vídeos verticais por mês</h3><p>De 15 a 30 segundos, no formato 9:16, que serve para Reels, TikTok e YouTube Shorts.</p></div></div>
+        <div class="b rv"><h3>Com o seu material</h3><p>Feitos com as fotos, os clipes e os textos do seu negócio.</p></div>
+        <div class="b rv"><h3>Legenda em tudo</h3><p>Para quem assiste com o som desligado.</p></div>
+        <div class="b pink rv"><div class="big">1</div><div><h3>revisão por vídeo</h3></div></div>
+        <div class="b rv"><div class="big">2</div><div><h3>dias úteis de prazo</h3><p>Depois que recebemos o material.</p></div></div>
+        <div class="b wide rv"><h3>Identidade visual básica</h3><p>As cores e as fontes do seu negócio em todos os vídeos, para o perfil ficar com cara de marca.</p></div>
+        <div class="b wide rv"><h3>Você publica</h3><p>A gente não posta no seu perfil. Você decide o que entra, quando e onde.</p></div>
+      </div>
+    </div>
+  </section>
 
-  <h2>Cancelamento e reembolso</h2>
-  <p>Cancele quando quiser, sem multa: a cobrança para no mês seguinte. Se a produção do mês ainda não começou, devolvemos o valor do mês a pedido.</p>
+  <section id="amostras" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="tag">amostras</span>
+        <h2>Veja o estilo <span class="hl">em movimento.</span></h2>
+        <p>Toque no vídeo para ligar o som.</p>
+      </div>
+      <div class="reels">
+        <div class="rv"><div class="reel"><span class="lbl">academia · 30 s</span><video class="tap" src="assets/academia.mp4" poster="assets/academia_capa.jpg" muted loop playsinline preload="none"></video></div><div class="reel-cap"><h3>Academia</h3><p>Aula experimental, horários e chamada para agendar.</p></div></div>
+        <div class="rv"><div class="reel"><span class="lbl">loja de plantas · 30 s</span><video class="tap" src="assets/plantas.mp4" poster="assets/plantas_capa.jpg" muted loop playsinline preload="none"></video></div><div class="reel-cap"><h3>Loja de plantas</h3><p>Três produtos com preço na tela e o endereço no fim.</p></div></div>
+        <div class="rv"><div class="reel"><span class="lbl">padaria · capa</span><img src="assets/padaria.jpg" alt="Balcão de padaria com pães" loading="lazy"></div><div class="reel-cap"><h3>Padaria</h3><p>Capa vertical no estilo da marca.</p></div></div>
+      </div>
+      <p class="fine rv">As amostras são de negócios fictícios, feitas com imagens geradas por IA só para mostrar o estilo. Não são clientes reais nem resultados reais. Os seus vídeos são feitos com o material do seu negócio.</p>
+    </div>
+  </section>
 
-  <footer>
-    Reels em Dia · Av. Afonso Pena, 2744 · Belo Horizonte/MG · CEP 30130-007 · Brasil
-  </footer>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="tag">como funciona</span>
+        <h2>Simples assim.</h2>
+      </div>
+      <div class="steps">
+        <div class="step rv"><div class="num">1</div><h3>Assine</h3><p>Pagamento do mês pelo Stripe. Sem fidelidade.</p></div>
+        <div class="step rv"><div class="num">2</div><h3>Mande o material</h3><p>Responda o e-mail de confirmação com fotos, clipes e informações do negócio.</p></div>
+        <div class="step rv"><div class="num">3</div><h3>Receba os vídeos</h3><p>Em até 2 dias úteis. Antes de sair, uma pessoa da equipe confere cada vídeo.</p></div>
+        <div class="step rv"><div class="num">4</div><h3>Ajuste e publique</h3><p>Peça 1 ajuste por vídeo, se precisar, e publique quando quiser.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="music rv">
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div>
+          <h3>Trilha com licença comercial. Sem susto.</h3>
+          <p>As músicas populares da biblioteca do Instagram têm licença pensada para uso pessoal, e perfis de empresa podem ter o áudio bloqueado. Por isso usamos só trilha com licença comercial explícita.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap promise">
+      <div class="card yes rv"><h3>O que prometemos</h3><ul>
+        <li>8 vídeos no mês, no escopo combinado</li>
+        <li>Entrega em até 2 dias úteis depois do material</li>
+        <li>Uma pessoa confere cada vídeo antes de sair</li>
+        <li>Vídeo fora do combinado é corrigido sem custo</li>
+      </ul></div>
+      <div class="card no rv"><h3>O que não prometemos</h3><ul>
+        <li>Não garantimos alcance, seguidores nem vendas</li>
+        <li>Não publicamos no seu perfil</li>
+        <li>Não usamos música sem licença</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="preco" style="padding-top:0">
+    <div class="wrap">
+      <div class="price rv">
+        <div class="pitch">
+          <span class="tag">plano mensal</span>
+          <div class="amount" style="margin-top:18px"><span class="rs">R$</span>497<small>/mês</small></div>
+          <p>Sem fidelidade. Cancele quando quiser, sem multa.</p>
+          <a class="btn" href="https://buy.stripe.com/28EdRa9CXgUDbQv9rMebu00">Assinar o Reels em Dia →</a>
+          <div class="secure">Pagamento seguro pelo Stripe.</div>
+        </div>
+        <ul>
+          <li>8 vídeos verticais por mês, de 15 a 30 segundos</li>
+          <li>Feitos com as fotos, clipes e textos do seu negócio</li>
+          <li>Legenda, trilha com licença e identidade visual básica</li>
+          <li>1 revisão por vídeo</li>
+          <li>Entrega em até 2 dias úteis</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap faq">
+      <div class="head rv"><span class="tag">dúvidas</span><h2>Perguntas frequentes</h2></div>
+      <details><summary>Preciso ter material pronto?</summary><p>Fotos e clipes de celular servem. Quanto mais material do seu negócio, mais o vídeo fica com a cara dele. Se faltar, a gente avisa o que mandar.</p></details>
+      <details><summary>Vocês publicam por mim?</summary><p>Não. A publicação fica com você, no seu perfil.</p></details>
+      <details><summary>Que formato eu recebo?</summary><p>Vídeo vertical 9:16, de 15 a 30 segundos. Esse formato serve para Reels, TikTok e YouTube Shorts.</p></details>
+      <details><summary>A música tem licença?</summary><p>Sim. Usamos trilha com licença comercial explícita. Não usamos músicas populares da biblioteca do Instagram, porque a licença dela é pensada para uso pessoal e perfis de empresa podem sofrer bloqueio.</p></details>
+      <details><summary>Quantas revisões?</summary><p>1 por vídeo.</p></details>
+      <details><summary>Em quanto tempo recebo?</summary><p>Em até 2 dias úteis depois que recebemos o material.</p></details>
+      <details><summary>Tem fidelidade? Como cancelo?</summary><p>Não tem fidelidade. Cancele quando quiser, sem multa: a cobrança para no mês seguinte. Se a produção do mês ainda não começou, devolvemos o valor do mês a pedido.</p></details>
+      <details><summary>Vocês garantem mais seguidores ou vendas?</summary><p>Não. Entregamos os vídeos combinados. Alcance e vendas dependem de muitos fatores fora do nosso controle.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap rv">
+      <h2>Chega de perfil<br><span class="hl">parado.</span></h2>
+      <a class="btn" href="#preco">Assinar por R$ 497/mês →</a>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>Reels em Dia · Av. Afonso Pena, 2744 · Belo Horizonte/MG · CEP 30130-007 · Brasil</span>
+    <span>Amostras de negócios fictícios.</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive:true });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.12 });
+  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+
+  // botão de som nos celulares do topo
+  document.querySelectorAll('.sound').forEach(b => b.addEventListener('click', () => {
+    const v = document.getElementById(b.dataset.for);
+    const on = v.muted;
+    document.querySelectorAll('video').forEach(x => { x.muted = true; });
+    document.querySelectorAll('.sound').forEach(x => { x.textContent = '🔈 som'; });
+    if (on) { v.muted = false; v.play(); b.textContent = '🔊 som ligado'; }
+  }));
+
+  // amostras: tocam mudas quando aparecem; toque liga o som
+  const vo = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold:.4 });
+  document.querySelectorAll('video.tap').forEach(v => {
+    vo.observe(v);
+    v.addEventListener('click', () => {
+      const on = v.muted;
+      document.querySelectorAll('video').forEach(x => { x.muted = true; });
+      document.querySelectorAll('.sound').forEach(x => { x.textContent = '🔈 som'; });
+      if (on) { v.muted = false; v.play(); }
+    });
+  });
+</script>
 </body>
 </html>
